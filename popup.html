@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>导出 Cookie</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img src="logo.svg" alt="Export Cookie Logo" class="logo">
+      <div>
+        <h1>导出 Cookie</h1>
+        <p class="subtitle">查看并导出当前页面 Cookie</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <p id="currentHost" class="host">当前站点: -</p>
+        <button id="refreshCurrent" class="mini-button" type="button">刷新</button>
+      </div>
+      <p id="cookieCount" class="count">Cookie 数量: 0</p>
+      <div id="cookieTableWrap" class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>值</th>
+              <th>域名</th>
+              <th>路径</th>
+              <th>属性</th>
+              <th>过期</th>
+            </tr>
+          </thead>
+          <tbody id="cookieTableBody"></tbody>
+        </table>
+      </div>
+      <p id="cookieEmpty" class="empty">当前站点没有可读取的 Cookie。</p>
+    </section>
+
+    <label class="label" for="format">导出格式</label>
+    <select id="format" class="field">
+      <option value="json">JSON</option>
+      <option value="netscape">Netscape</option>
+    </select>
+
+    <button id="exportCurrent" class="button primary">导出当前站点 Cookie</button>
+    <button id="exportAll" class="button">导出全部 Cookie</button>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
